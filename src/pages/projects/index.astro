@@ -1,0 +1,231 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { projects, featuredProjects, clientProjects, portfolioProjects, inProgressProjects } from '../../data/projects';
+import { ExternalLink, Lock, AlertCircle, CheckCircle } from '@lucide/astro';
+import SocialIcons from '../../components/SocialIcons.astro';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout title="Proyectos | Wilmer Lozano" description="Catálogo completo de proyectos: casos reales para clientes, proyectos de portafolio end-to-end y trabajos en desarrollo. Business Intelligence, Data Analytics, Data Automation.">
+  <Navbar slot="header" />
+
+  <section class="project-hero" style="padding: var(--space-16) 0 var(--space-12);">
+    <div class="container">
+      <nav style="margin-bottom: var(--space-6);" aria-label="Navegación">
+        <a href={withBase('/')} class="btn btn-ghost btn-sm" style="padding: var(--space-2) var(--space-3);">
+          ← Volver al inicio
+        </a>
+      </nav>
+      <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-4);">Proyectos</h1>
+      <p class="text-muted" style="font-size: var(--text-lg); max-width: 700px;">
+        Catálogo completo de trabajos: casos reales para clientes, proyectos de portafolio públicos end-to-end
+        y proyectos en desarrollo activo. Cada caso incluye arquitectura, código, dashboards y lecciones aprendidas.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="all-projects-title">
+    <div class="container">
+      <!-- Client Work -->
+      {clientProjects.length > 0 && (
+        <div class="reveal" style="margin-bottom: var(--space-16);">
+          <header style="margin-bottom: var(--space-8);">
+            <h2 id="all-projects-title" style="font-size: var(--text-2xl); display: flex; align-items: center; gap: var(--space-3);">
+              <Lock size="28" class="text-warning" />
+              Trabajo para Clientes
+            </h2>
+            <p class="text-muted" style="margin-top: var(--space-2);">Proyectos reales con datos operativos confidenciales. Archivos fuente no publicados; revisión completa previa coordinación.</p>
+          </header>
+
+          <div class="grid-3 project-cards" role="list" aria-label="Proyectos para clientes">
+            {clientProjects.map(project => (
+              <article class="card project-card project-card-pro reveal" role="listitem">
+                <a href={withBase(`/projects/${project.slug}/`)} class="project-card-cover" aria-label={`Ver: ${project.title}`}>
+                  <img src={withBase(project.image)} alt={project.shortTitle} loading="lazy" />
+                  <div style="position: absolute; top: var(--space-3); right: var(--space-3);">
+                    <span class="badge badge-warning" style="font-size: var(--text-xs);">Confidencial</span>
+                  </div>
+                </a>
+                <div class="project-card-content">
+                  <span class="project-card-label">{project.label}</span>
+                  <h3 class="project-card-title">
+                    <a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a>
+                  </h3>
+                  <p class="project-card-desc">{project.shortDescription}</p>
+
+                  <div class="project-card-tech" role="list" aria-label="Tecnologías">
+                    {project.technologies.slice(0, 5).map(tech => (
+                      <span class="tech-tag" role="listitem">{tech}</span>
+                    ))}
+                    {project.technologies.length > 5 && (
+                      <span class="tech-tag" style="color: var(--color-primary);">+{project.technologies.length - 5} más</span>
+                    )}
+                  </div>
+
+                  <div class="project-card-meta">
+                    <span>{project.startDate}</span>
+                    {project.endDate && <span> — {project.endDate}</span>}
+                  </div>
+
+                  <div class="project-card-actions">
+                    <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary btn-sm">Ver caso de estudio</a>
+                    {project.githubUrl && (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <SocialIcons name="github" size="14" />
+                        Repo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Portfolio Projects -->
+      {portfolioProjects.length > 0 && (
+        <div class="reveal" style="margin-bottom: var(--space-16);">
+          <header style="margin-bottom: var(--space-8);">
+            <h2 style="font-size: var(--text-2xl); display: flex; align-items: center; gap: var(--space-3);">
+              <CheckCircle size="28" class="text-success" />
+              Proyectos de Portafolio
+            </h2>
+            <p class="text-muted" style="margin-top: var(--space-2);">Casos de estudio públicos, verificables y reproducibles. Código abierto, dashboards accesibles.</p>
+          </header>
+
+          <div class="grid-3 project-cards" role="list" aria-label="Proyectos de portafolio">
+            {portfolioProjects.map(project => (
+              <article class="card project-card project-card-pro reveal" role="listitem">
+                <a href={withBase(`/projects/${project.slug}/`)} class="project-card-cover" aria-label={`Ver: ${project.title}`}>
+                  <img src={withBase(project.image)} alt={project.shortTitle} loading="lazy" />
+                </a>
+                <div class="project-card-content">
+                  <span class="project-card-label">{project.label}</span>
+                  <h3 class="project-card-title">
+                    <a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a>
+                  </h3>
+                  <p class="project-card-desc">{project.shortDescription}</p>
+
+                  <div class="project-card-tech" role="list" aria-label="Tecnologías">
+                    {project.technologies.slice(0, 5).map(tech => (
+                      <span class="tech-tag" role="listitem">{tech}</span>
+                    ))}
+                    {project.technologies.length > 5 && (
+                      <span class="tech-tag" style="color: var(--color-primary);">+{project.technologies.length - 5} más</span>
+                    )}
+                  </div>
+
+                  <div class="project-card-meta">
+                    <span>{project.startDate}</span>
+                    {project.endDate && <span> — {project.endDate}</span>}
+                    <span> · </span>
+                    <span class="badge badge-success" style="font-size: var(--text-xs); padding: var(--space-1) var(--space-2);">Completado</span>
+                  </div>
+
+                  <div class="project-card-actions">
+                    <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary btn-sm">Ver detalle</a>
+                    {project.dashboardUrl && (
+                      <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <ExternalLink size="14" />
+                        Dashboard
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <SocialIcons name="github" size="14" />
+                        Código
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- In Progress -->
+      {inProgressProjects.length > 0 && (
+        <div class="reveal">
+          <header style="margin-bottom: var(--space-8);">
+            <h2 style="font-size: var(--text-2xl); display: flex; align-items: center; gap: var(--space-3);">
+              <AlertCircle size="28" class="text-danger" />
+              En Desarrollo Activo
+            </h2>
+            <p class="text-muted" style="margin-top: var(--space-2);">Proyectos donde estoy aplicando y expandiendo competencias en Data Science, ML y MLOps.</p>
+          </header>
+
+          <div class="grid-3 project-cards" role="list" aria-label="Proyectos en desarrollo">
+            {inProgressProjects.map(project => (
+              <article class="card project-card project-card-pro reveal" role="listitem">
+                <div class="project-card-cover" style="background: linear-gradient(135deg, rgba(56,214,192,0.1), rgba(124,156,255,0.1)); display: flex; align-items: center; justify-content: center; min-height: 200px;">
+                  <div style="text-align: center; padding: var(--space-6);">
+                    <div style="font-size: 4rem; opacity: 0.3; margin-bottom: var(--space-3);">🚧</div>
+                    <span class="badge badge-in-progress" style="font-size: var(--text-sm);">En desarrollo</span>
+                  </div>
+                </div>
+                <div class="project-card-content">
+                  <span class="project-card-label">{project.label}</span>
+                  <h3 class="project-card-title">
+                    <a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a>
+                  </h3>
+                  <p class="project-card-desc">{project.shortDescription}</p>
+
+                  <div class="project-card-tech" role="list" aria-label="Tecnologías">
+                    {project.technologies.slice(0, 5).map(tech => (
+                      <span class="tech-tag" role="listitem">{tech}</span>
+                    ))}
+                  </div>
+
+                  <div class="project-card-meta">
+                    <span>{project.startDate}</span>
+                    <span> · </span>
+                    <span class="badge badge-in-progress" style="font-size: var(--text-xs); padding: var(--space-1) var(--space-2);">En desarrollo</span>
+                  </div>
+
+                  <div class="project-card-actions">
+                    <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary btn-sm">Ver progreso</a>
+                    {project.githubUrl && (
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                        <SocialIcons name="github" size="14" />
+                        Repo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Summary Stats -->
+      <div class="reveal" style="margin-top: var(--space-16); padding: var(--space-8); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); text-align: center;">
+        <h3 style="margin-bottom: var(--space-6);">Resumen del Portafolio</h3>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8);">
+          <div>
+            <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-primary); font-family: var(--font-heading);">{projects.filter(p => p.featured).length}</div>
+            <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Proyectos Destacados</div>
+          </div>
+          <div>
+            <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-success); font-family: var(--font-heading);">{clientProjects.length}</div>
+            <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Casos Reales (Cliente)</div>
+          </div>
+          <div>
+            <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-secondary); font-family: var(--font-heading);">{portfolioProjects.length}</div>
+            <div style="color: var(--color-text-muted); font-size: var(--text-sm);">Proyectos Públicos</div>
+          </div>
+          <div>
+            <div style="font-size: var(--text-3xl); font-weight: 800; color: var(--color-warning); font-family: var(--font-heading);">{inProgressProjects.length}</div>
+            <div style="color: var(--color-text-muted); font-size: var(--text-sm);">En Desarrollo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

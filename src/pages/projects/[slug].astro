@@ -1,0 +1,527 @@
+---
+import { getProjectBySlug, projects } from '../../data/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { ExternalLink, ArrowLeft, Calendar, Tag, Lock, AlertCircle, CheckCircle, XCircle } from '@lucide/astro';
+import SocialIcons from '../../components/SocialIcons.astro';
+import { withBase } from '../../utils/url';
+
+// Get all slugs for static generation
+export async function getStaticPaths() {
+  return projects.map(project => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+
+const canonical = `/projects/${project.slug}/`;
+const ogImage = project.images[0] || '/images/og-default.svg';
+const siteUrl = 'https://wlozanoh.github.io/WilmerLozano-Data-AnalystPortfolio';
+const pageUrl = `${siteUrl}${canonical}`;
+
+const formatDate = (dateStr: string) => {
+  const [year, month] = dateStr.split('-');
+  const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  return `${months[parseInt(month) - 1]} ${year}`;
+};
+
+const statusLabels: Record<string, { label: string; class: string }> = {
+  completed: { label: 'Completado', class: 'badge-success' },
+  'in-progress': { label: 'En desarrollo', class: 'badge-in-progress' },
+  planned: { label: 'Planificado', class: 'badge-warning' }
+};
+
+const categoryLabels: Record<string, string> = {
+  client: 'Trabajo para Cliente',
+  portfolio: 'Proyecto de Portafolio',
+  'in-progress': 'En Desarrollo'
+};
+
+const statusInfo = statusLabels[project.status] || { label: project.status, class: 'badge-info' };
+
+const objectives = project.objectives ?? [
+  'Consolidar fuentes de datos dispersas en una única fuente de verdad',
+  'Modelar datos dimensionalmente para analítica performante',
+  'Construir dashboard ejecutivo con KPIs accionables',
+  'Automatizar actualizaciones para reducir trabajo manual',
+  'Documentar decisiones de arquitectura y calidad de datos'
+];
+
+const dataSources = project.dataSources ?? [
+  'Archivos operativos (Excel, CSV) del cliente',
+  'Bases de datos transaccionales (SQL Server)',
+  'Datos de referencia y maestros (clientes, productos, servicios)'
+];
+
+const architectureLayers = project.architectureLayers ?? [
+  { name: 'Bronze', description: 'Ingesta cruda sin transformaciones, preservando estructura original' },
+  { name: 'Silver', description: 'Limpieza, validación, estandarización, deduplicación' },
+  { name: 'Gold', description: 'Modelo estrella (hechos + dimensiones) optimizado para BI' },
+  { name: 'BI Layer', description: 'Vistas bi.* listas para Power BI, reconciliadas contra métricas de verdad' }
+];
+
+const implementationGroups = project.implementationGroups ?? [
+  {
+    title: 'ETL & Pipeline',
+    items: [
+      'Extracción robusta de Excel con manejo de tipos y encoding',
+      'Limpieza: normalización de nombres, limpieza de DNI/teléfonos, deduplicación por claves de negocio',
+      'Matching conservador transacciones-clientes con claves compuestas y fallback',
+      'Reglas de negocio: clasificación de servicios, normalización de pagos, inferencia de género',
+      'Carga idempotente a SQL Server con MERGE/upsert y control de versiones de pipeline'
+    ]
+  },
+  {
+    title: 'Modelado Dimensional',
+    items: [
+      'Esquema estrella: tabla de hechos a grano de transacción + dimensiones conformadas',
+      'Dimensiones: Cliente, Servicio, Pago, Fecha (con atributos temporales ricos)',
+      'Claves sustitutas (surrogate keys) para joins performantes',
+      'Manejo de dimensiones de cambio lento (SCD Tipo 1/2 según atributo)'
+    ]
+  },
+  {
+    title: 'Power BI & DAX',
+    items: [
+      'Modelo semántico importado desde vistas bi.* (DirectQuery opcional)',
+      'Medidas DAX optimizadas: KPIs, variaciones YoY/MoM, TOPN, segmentación dinámica',
+      'Tema personalizado, bookmarks, drillthrough, tooltips contextuales',
+      'Validación automatizada: 52/52 checks contra metrics.json del pipeline'
+    ]
+  }
+];
+
+const methodologySteps = project.methodologySteps ?? [
+  { title: 'Entendimiento', description: 'Entrevistas con stakeholders, definición de KPIs, preguntas de negocio' },
+  { title: 'Exploración & Calidad', description: 'Perfilado de datos, detección de anomalías, reglas de validación' },
+  { title: 'Modelado', description: 'Diseño dimensional, grano de hecho, dimensiones conformadas' },
+  { title: 'Construcción', description: 'ETL modular, tests unitarios, CI/CD, documentación viva' },
+  { title: 'Validación', description: 'Reconciliación fuente-destino, pruebas de usuario, performance tuning' },
+  { title: 'Entrega', description: 'Dashboard + documentación técnica + handoff + capacitación' }
+];
+
+const verifiedResults = project.verifiedResults ?? [
+  'Dashboard operativo en uso por el cliente / publicado',
+  'Pipeline reproducible con tests automatizados',
+  'Documentación técnica completa (arquitectura, diccionario de datos, runbooks)',
+  'Métricas reconciliadas: fuente → warehouse → BI (validación automatizada)'
+];
+
+const architectureImages = project.architectureImages ?? project.images;
+---
+
+<BaseLayout
+  title={`${project.title} | Wilmer Lozano`}
+  description={project.shortDescription}
+  ogImage={ogImage}
+  canonical={canonical}
+>
+  <Navbar slot="header" />
+
+  <!-- Project Hero -->
+  <section class="project-hero" aria-labelledby="project-title">
+    <div class="container">
+      <div class="project-hero-content">
+        <nav style="margin-bottom: var(--space-6);" aria-label="Navegación">
+          <a href={withBase('/projects/')} class="btn btn-ghost btn-sm" style="padding: var(--space-2) var(--space-3);">
+            <ArrowLeft size="16" />
+            Volver a proyectos
+          </a>
+        </nav>
+
+        <span class="project-hero-label">{categoryLabels[project.category] || project.category}</span>
+        <h1 id="project-title" class="project-hero-title">{project.title}</h1>
+        <p class="project-hero-desc">{project.description}</p>
+
+        <div class="project-hero-meta">
+          <div class="project-meta-item">
+            <span class="project-meta-label">Estado</span>
+            <span class="project-meta-value">
+              <span class="badge {statusInfo.class}">{statusInfo.label}</span>
+            </span>
+          </div>
+          <div class="project-meta-item">
+            <span class="project-meta-label">Período</span>
+            <span class="project-meta-value">{formatDate(project.startDate)} {project.endDate ? `— ${project.endDate !== 'Present' ? formatDate(project.endDate) : 'Presente'}` : ''}</span>
+          </div>
+          <div class="project-meta-item">
+            <span class="project-meta-label">Tecnologías principales</span>
+            <span class="project-meta-value">{project.technologies.slice(0, 5).join(', ')}{project.technologies.length > 5 ? ` +${project.technologies.length - 5} más` : ''}</span>
+          </div>
+        </div>
+
+        {(project.githubUrl || project.dashboardUrl) && (
+          <div class="project-hero-actions">
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class={`btn ${project.dashboardUrl ? 'btn-secondary' : 'btn-primary'}`}>
+                <SocialIcons name="github" size="18" />
+                Repositorio
+              </a>
+            )}
+            {project.dashboardUrl && (
+              <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <ExternalLink size="18" />
+                Ver Dashboard
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="project-section" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="project-content-grid">
+        <div class="project-content-main">
+          <!-- Overview -->
+          <article id="overview" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="overview-title">Resumen del Proyecto</h2>
+              <p class="project-section-desc">{project.description}</p>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8;">
+              <p style="margin-bottom: var(--space-4);"><strong>Problema:</strong> {project.problem}</p>
+              <p style="margin-bottom: var(--space-4);"><strong>Solución:</strong> {project.solution}</p>
+              <p style="margin-bottom: var(--space-4);"><strong>Resultados:</strong> {project.results}</p>
+              <p><strong>Valor generado:</strong> {project.value}</p>
+            </div>
+          </article>
+
+          {project.confidentialityNote && (
+            <div class="project-insight reveal" style="border-left-color: var(--color-warning);">
+              <div class="project-insight-title">
+                <Lock size="16" style="vertical-align: middle; margin-right: var(--space-2);" />
+                Nota de Confidencialidad
+              </div>
+              <div class="project-insight-text">{project.confidentialityNote}</div>
+            </div>
+          )}
+
+          <!-- Business Problem -->
+          <article id="problem" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="problem-title">Problema de Negocio</h2>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8;">
+              <p>{project.problem}</p>
+            </div>
+          </article>
+
+          <!-- Objectives -->
+          <article id="objectives" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="objectives-title">Objetivos</h2>
+            </header>
+            <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: var(--space-6); list-style: disc;">
+              {objectives.map(objective => (
+                <li style="margin-bottom: var(--space-2);">{objective}</li>
+              ))}
+            </ul>
+          </article>
+
+          <!-- Data Sources -->
+          <article id="data-sources" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="data-sources-title">Fuentes de Datos</h2>
+            </header>
+            <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: var(--space-6); list-style: disc;">
+              {dataSources.map(source => (
+                <li style="margin-bottom: var(--space-2);">{source}</li>
+              ))}
+            </ul>
+          </article>
+
+          <!-- Data Architecture -->
+          <article id="architecture" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="architecture-title">Arquitectura de Datos</h2>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8;">
+              <p>El proyecto sigue una arquitectura <strong>Medallion (Bronze/Silver/Gold)</strong> implementada en SQL Server:</p>
+              <ul style="margin: var(--space-4) 0; padding-left: var(--space-6); list-style: disc;">
+                {architectureLayers.map(layer => (
+                  <li style="margin-bottom: var(--space-2);"><strong>{layer.name}:</strong> {layer.description}</li>
+                ))}
+              </ul>
+              <p>El pipeline es <strong>idempotente y transaccional</strong>: ejecuciones repetidas con misma fuente y versión se saltan la carga; opción <code>--force</code> para reconstrucción completa.</p>
+            </div>
+
+            {architectureImages.length > 0 && (
+              <div class="project-gallery" role="list" aria-label="Diagramas de arquitectura">
+                {architectureImages.slice(0, 4).map((img, idx) => (
+                  <figure role="listitem">
+                    <img src={withBase(img)} alt={`Diagrama de arquitectura - ${project.shortTitle} ${idx + 1}`} loading="lazy" />
+                    <figcaption style="margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center;">Diagrama {idx + 1}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </article>
+
+          <!-- Technical Implementation -->
+          <article id="implementation" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="implementation-title">Implementación Técnica</h2>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8;">
+              {implementationGroups.map(group => (
+                <div style="margin-bottom: var(--space-4);">
+                  <h3 style="color: var(--color-text); margin: var(--space-4) 0 var(--space-2);">{group.title}</h3>
+                  <ul style="padding-left: var(--space-6); list-style: disc;">
+                    {group.items.map(item => (
+                      <li style="margin-bottom: var(--space-1);">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div class="project-tech-grid" role="list" aria-label="Stack tecnológico">
+              {project.technologies.map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+          </article>
+
+          <!-- Methodology -->
+          <article id="methodology" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="methodology-title">Metodología</h2>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8;">
+              <ol style="padding-left: var(--space-6); list-style: decimal;">
+                {methodologySteps.map(step => (
+                  <li style="margin-bottom: var(--space-2);"><strong>{step.title}:</strong> {step.description}</li>
+                ))}
+              </ol>
+            </div>
+          </article>
+
+          <!-- Dashboard / Visual Results -->
+          <article id="dashboard" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="dashboard-title">Dashboard / Resultados Visuales</h2>
+            </header>
+            <div style="color: var(--color-text-muted); line-height: 1.8; margin-bottom: var(--space-6);">
+              <p>Capturas del dashboard final:</p>
+              {project.dashboardEmbedUrl && (
+                <p style="margin-top: var(--space-3); color: var(--color-text);">
+                  También puedes explorar el dashboard interactivo en vivo, directamente desde Power BI:
+                </p>
+              )}
+            </div>
+
+            {project.dashboardEmbedUrl && (
+              <div style="margin-bottom: var(--space-8);">
+                <div style="width: 100%; aspect-ratio: 16 / 10; min-height: 460px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface);">
+                  <iframe
+                    title={`Dashboard interactivo - ${project.shortTitle}`}
+                    src={project.dashboardEmbedUrl}
+                    width="100%"
+                    height="100%"
+                    style="width: 100%; height: 100%; border: 0; display: block;"
+                    frameborder="0"
+                    allowfullscreen="true"
+                    loading="lazy"
+                  ></iframe>
+                </div>
+                <p style="margin-top: var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center;">
+                  Dashboard interactivo en Power BI · usa los filtros y la navegación para explorar los datos
+                </p>
+              </div>
+            )}
+
+            <div class="project-gallery" role="list" aria-label="Capturas del dashboard">
+              {project.images.map((img, idx) => (
+                <figure role="listitem">
+                  <img src={withBase(img)} alt={`Dashboard ${project.shortTitle} - Vista ${idx + 1}`} loading="lazy" />
+                  <figcaption style="margin-top: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); text-align: center;">Vista {idx + 1}</figcaption>
+                </figure>
+              ))}
+            </div>
+
+            {project.dashboardUrl && (
+              <div style="text-align: center; margin-top: var(--space-6);">
+                <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  <ExternalLink size="18" />
+                  Ver Dashboard Interactivo
+                </a>
+              </div>
+            )}
+          </article>
+
+          <!-- Business Insights -->
+          {project.businessInsights.length > 0 && (
+            <article id="insights" class="reveal">
+              <header class="project-section-header">
+                <h2 class="project-section-title" id="insights-title">Insights de Negocio</h2>
+              </header>
+              <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: var(--space-6); list-style: disc;">
+                {project.businessInsights.map(insight => (
+                  <li style="margin-bottom: var(--space-3);">{insight}</li>
+                ))}
+              </ul>
+            </article>
+          )}
+
+          <!-- Results & Limitations -->
+          <article id="results" class="reveal">
+            <header class="project-section-header">
+              <h2 class="project-section-title" id="results-title">Resultados y Limitaciones</h2>
+            </header>
+            <div class="grid-2" style="gap: var(--space-6);">
+              <div>
+                <h3 style="color: var(--color-success); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+                  <CheckCircle size="20" /> Resultados Verificables
+                </h3>
+                <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: var(--space-6); list-style: disc;">
+                  {verifiedResults.map(result => (
+                    <li style="margin-bottom: var(--space-2);">{result}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 style="color: var(--color-warning); margin-bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2);">
+                  <AlertCircle size="20" /> Limitaciones Conocidas
+                </h3>
+                <ul style="color: var(--color-text-muted); line-height: 1.8; padding-left: var(--space-6); list-style: disc;">
+                  {project.limitations.map(limitation => (
+                    <li style="margin-bottom: var(--space-2);">{limitation}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="project-content-sidebar">
+          <div class="project-card-sidebar reveal">
+            <h3 class="project-card-sidebar-title">Enlaces del Proyecto</h3>
+            <div class="project-sidebar-links">
+              <div class="project-sidebar-link" aria-current="page" style="cursor: default;">
+                <span style="font-weight: 600; color: var(--color-text);">Caso de estudio</span>
+                <CheckCircle size="16" class="text-primary" />
+              </div>
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="project-sidebar-link">
+                  <SocialIcons name="github" size="18" />
+                  <span>Repositorio GitHub</span>
+                </a>
+              )}
+              {project.dashboardUrl && (
+                <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="project-sidebar-link">
+                  <ExternalLink size="18" />
+                  <span>Dashboard Power BI</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="project-card-sidebar reveal">
+            <h3 class="project-card-sidebar-title">Información del Proyecto</h3>
+            <dl style="display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted);">
+              <dt style="color: var(--color-text); font-weight: 500;">Categoría</dt>
+              <dd>{categoryLabels[project.category] || project.category}</dd>
+              <dt style="color: var(--color-text); font-weight: 500;">Estado</dt>
+              <dd><span class="badge {statusInfo.class}" style="font-size: var(--text-xs);">{statusInfo.label}</span></dd>
+              <dt style="color: var(--color-text); font-weight: 500;">Inicio</dt>
+              <dd>{formatDate(project.startDate)}</dd>
+              {project.endDate && (
+                <>
+                  <dt style="color: var(--color-text); font-weight: 500;">Fin</dt>
+                  <dd>{project.endDate !== 'Present' ? formatDate(project.endDate) : 'En curso'}</dd>
+                </>
+              )}
+              <dt style="color: var(--color-text); font-weight: 500;">Tecnologías</dt>
+              <dd>{project.technologies.length}</dd>
+            </dl>
+          </div>
+
+          <div class="project-card-sidebar reveal">
+            <h3 class="project-card-sidebar-title">Tecnologías Completas</h3>
+            <div class="project-tech-grid" role="list" aria-label="Todas las tecnologías">
+              {project.technologies.map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+          </div>
+
+          {project.category === 'client' && (
+            <div class="project-card-sidebar reveal" style="border-left: 3px solid var(--color-warning);">
+              <h3 class="project-card-sidebar-title" style="display: flex; align-items: center; gap: var(--space-2);">
+                <Lock size="20" class="text-warning" />
+                Confidencialidad
+              </h3>
+              <p style="font-size: var(--text-sm); color: var(--color-text-muted);">
+                Este es un proyecto real para cliente. Los archivos fuente y datos operativos sensibles no se publican; revisa la nota de confidencialidad de este caso.
+              </p>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Projects -->
+  <section class="project-section" style="border-top: 1px solid var(--color-border);" aria-labelledby="related-title">
+    <div class="container">
+      <header class="project-section-header">
+        <h2 class="project-section-title" id="related-title">Proyectos Relacionados</h2>
+      </header>
+      <div class="grid-3 project-cards" role="list" aria-label="Proyectos relacionados">
+        {projects.filter(p => p.id !== project.id && p.featured).slice(0, 3).map(related => (
+          <article class="card project-card project-card-pro reveal" role="listitem">
+            <a href={withBase(`/projects/${related.slug}/`)} class="project-card-cover" aria-label={`Ver: ${related.title}`}>
+              <img src={withBase(related.image)} alt={related.shortTitle} loading="lazy" />
+            </a>
+            <div class="project-card-content">
+              <span class="project-card-label">{related.label}</span>
+              <h3 class="project-card-title">
+                <a href={withBase(`/projects/${related.slug}/`)}>{related.title}</a>
+              </h3>
+              <p class="project-card-desc">{related.shortDescription}</p>
+              <div class="project-card-tech" role="list" aria-label="Tecnologías">
+                {related.technologies.slice(0, 4).map(tech => (
+                  <span class="tech-tag" role="listitem">{tech}</span>
+                ))}
+              </div>
+              <div class="project-card-actions">
+                <a href={withBase(`/projects/${related.slug}/`)} class="btn btn-primary btn-sm">Ver detalle</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="project-section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="card" style="background: linear-gradient(135deg, rgba(56, 214, 192, 0.05), rgba(124, 156, 255, 0.05)); border-color: rgba(56, 214, 192, 0.2); text-align: center; max-width: 800px; margin: 0 auto;">
+        <div class="card-body">
+          <h2 id="cta-title" style="margin-bottom: var(--space-3);">¿Necesitas una solución similar?</h2>
+          <p class="muted" style="margin-bottom: var(--space-6); max-width: 600px; margin-left: auto; margin-right: auto;">
+            Este caso de estudio demuestra mi enfoque end-to-end: desde entendimiento del negocio hasta dashboard operativo.
+            Si tu organización enfrenta retos parecidos, conversemos.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center;">
+            <a href={withBase('/#contact')} class="btn btn-primary btn-lg">
+              <ExternalLink size="18" />
+              Contactar
+            </a>
+            <a href={withBase('/projects/')} class="btn btn-secondary btn-lg">Ver otros proyectos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

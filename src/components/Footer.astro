@@ -1,0 +1,37 @@
+---
+import { Mail, Download } from '@lucide/astro';
+import SocialIcons from './SocialIcons.astro';
+import { withBase } from '../utils/url';
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div style="display: flex; align-items: center; gap: var(--space-3);">
+      <span class="footer-brand" style="display: flex; align-items: center; gap: var(--space-2);">
+        <span style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: var(--color-background); border-radius: var(--radius-md); font-family: var(--font-heading); font-weight: 900; font-size: var(--text-sm);">WL</span>
+        <span style="font-weight: 600;">Wilmer Lozano</span>
+      </span>
+      <span style="color: var(--color-border);">·</span>
+      <span class="footer-copyright">Economista & Data Analyst</span>
+      <span style="color: var(--color-border);">·</span>
+      <span class="footer-copyright">Trujillo, Perú</span>
+      <span style="color: var(--color-border);">·</span>
+      <span class="footer-copyright">© {new Date().getFullYear()}</span>
+    </div>
+
+    <div class="footer-social" role="list" aria-label="Redes profesionales">
+      <a href="https://github.com/WLozanoH/" target="_blank" rel="noopener noreferrer" class="social-link" role="listitem" aria-label="GitHub">
+        <SocialIcons name="github" size="20" />
+      </a>
+      <a href="https://www.linkedin.com/in/wilmerlozanohuaman/" target="_blank" rel="noopener noreferrer" class="social-link" role="listitem" aria-label="LinkedIn">
+        <SocialIcons name="linkedin" size="20" />
+      </a>
+      <a href="mailto:wglozanoh@gmail.com" class="social-link" role="listitem" aria-label="Correo electrónico">
+        <Mail size="20" />
+      </a>
+      <a href={withBase('/cv.pdf')} download class="social-link" role="listitem" aria-label="Descargar CV">
+        <Download size="20" />
+      </a>
+    </div>
+  </div>
+</footer>

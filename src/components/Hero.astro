@@ -1,0 +1,113 @@
+---
+import { Mail, ArrowRight, Check } from '@lucide/astro';
+import SocialIcons from './SocialIcons.astro';
+---
+
+<section id="about" class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="reveal hero-content">
+      <div class="hero-eyebrow">Economista · Data Analyst · Power BI · SQL · Python</div>
+
+      <h1 id="hero-title" class="hero-title">
+        Transformo datos en
+        <span class="accent">decisiones de negocio</span>
+        que se entienden, se miden y se ejecutan.
+      </h1>
+
+      <p class="hero-description">
+        Soy economista por la Universidad Nacional de Trujillo y analista de datos especializado en
+        <strong>Business Intelligence</strong>, <strong>automatización</strong> y
+        <strong>métricas de negocio</strong>. Diseño dashboards, modelos y procesos que convierten
+        información operativa en claridad ejecutiva para clientes, líderes y equipos.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary btn-lg">
+          Ver proyectos destacados
+          <ArrowRight size="18" />
+        </a>
+        <a href="#contact" class="btn btn-secondary btn-lg">Contactar</a>
+      </div>
+
+      <div class="hero-social" role="list" aria-label="Redes profesionales">
+        <a href="https://github.com/WLozanoH/" target="_blank" rel="noopener noreferrer" class="social-link" role="listitem" aria-label="GitHub">
+          <SocialIcons name="github" size="20" />
+        </a>
+        <a href="https://www.linkedin.com/in/wilmerlozanohuaman/" target="_blank" rel="noopener noreferrer" class="social-link" role="listitem" aria-label="LinkedIn">
+          <SocialIcons name="linkedin" size="20" />
+        </a>
+        <a href="mailto:wglozanoh@gmail.com" class="social-link" role="listitem" aria-label="Correo electrónico">
+          <Mail size="20" />
+        </a>
+      </div>
+
+      <div class="hero-signals" role="list" aria-label="Señales de valor">
+        <div class="signal reveal" role="listitem">
+          <Check size="18" class="text-primary" style="margin-bottom: var(--space-2);" aria-hidden="true" />
+          <strong>Dashboards que comunican</strong>
+          <span>KPIs, narrativa visual y lectura ejecutiva.</span>
+        </div>
+        <div class="signal reveal" role="listitem">
+          <Check size="18" class="text-primary" style="margin-bottom: var(--space-2);" aria-hidden="true" />
+          <strong>Procesos más eficientes</strong>
+          <span>ETL, limpieza y automatización de reporting.</span>
+        </div>
+        <div class="signal reveal" role="listitem">
+          <Check size="18" class="text-primary" style="margin-bottom: var(--space-2);" aria-hidden="true" />
+          <strong>Modelo confiable</strong>
+          <span>Datos estructurados para análisis y decisión.</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-card reveal">
+      <div class="hero-panel">
+        <div class="hero-panel-top">
+          <div class="hero-avatar" aria-hidden="true">WL</div>
+          <div>
+            <h2 class="hero-panel-title">Economista & Data Analyst</h2>
+            <p class="hero-panel-subtitle">BI, automatización y análisis aplicado a negocio</p>
+          </div>
+        </div>
+
+        <div class="hero-stack" role="list" aria-label="Stack tecnológico principal">
+          <span class="stack-tag" role="listitem">Power BI</span>
+          <span class="stack-tag" role="listitem">SQL</span>
+          <span class="stack-tag" role="listitem">Python</span>
+          <span class="stack-tag" role="listitem">Pandas</span>
+          <span class="stack-tag" role="listitem">Excel</span>
+          <span class="stack-tag" role="listitem">ETL</span>
+          <span class="stack-tag" role="listitem">Data Modeling</span>
+        </div>
+
+        <div class="mini-panel">
+          <h3>Qué aporta este portafolio</h3>
+          <div class="checklist">
+            <div class="checklist-item">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Casos reales y de portafolio enfocados en métricas, operación y toma de decisiones.</span>
+            </div>
+            <div class="checklist-item">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Dashboards claros y profesionales con foco en usuarios finales y lectura ejecutiva.</span>
+            </div>
+            <div class="checklist-item">
+              <span class="dot" aria-hidden="true"></span>
+              <span>Automatización y estructuración de datos para reducir trabajo manual y escalar reportes.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="value-bar">
+          <strong>Posicionamiento profesional</strong>
+          <span>Perfil híbrido: análisis económico + criterio de negocio + herramientas de BI y automatización.</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,285 @@
+---
+import { Mail, Download, ArrowRight, FileText } from '@lucide/astro';
+import SocialIcons from './SocialIcons.astro';
+import { withBase } from '../utils/url';
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 id="contact-title">Contacto</h2>
+        <p>¿Buscas un dashboard profesional, automatización de métricas o una solución de análisis para tu negocio? Conversemos.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap: var(--space-8); align-items: start;">
+      <div class="reveal">
+        <div class="card contact-card" style="height: 100%;">
+          <div class="card-body">
+            <span class="contact-status">
+              <span class="contact-status-dot" aria-hidden="true"></span>
+              Disponible para nuevos proyectos
+            </span>
+            <h3 class="contact-intro-title">Análisis, Business Intelligence y automatización de datos</h3>
+            <p class="contact-lead">
+              Convierto datos dispersos en dashboards, modelos y reportes confiables con Power BI,
+              SQL Server y Python. Del origen del dato a la métrica lista para decidir.
+            </p>
+
+            <div class="contact-links" style="margin-bottom: var(--space-8);">
+              <a class="contact-link" href="mailto:wglozanoh@gmail.com">
+                <span class="contact-link-label">
+                  <Mail class="contact-icon" size="20" />
+                  <strong>Email</strong>
+                </span>
+                <span>wglozanoh@gmail.com</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/wilmerlozanohuaman/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-link-label">
+                  <SocialIcons name="linkedin" class="contact-icon" size="20" />
+                  <strong>LinkedIn</strong>
+                </span>
+                <span>/in/wilmerlozanohuaman</span>
+              </a>
+              <a class="contact-link" href="https://github.com/WLozanoH/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-link-label">
+                  <SocialIcons name="github" class="contact-icon" size="20" />
+                  <strong>GitHub</strong>
+                </span>
+                <span>github.com/WLozanoH</span>
+              </a>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+              <a href={withBase('/cv.pdf')} class="btn btn-primary" download>
+                <Download size="18" />
+                Descargar CV
+              </a>
+              <a href="#projects" class="btn btn-secondary">
+                <FileText size="18" />
+                Ver proyectos
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="card contact-card" style="height: 100%;">
+          <div class="card-body">
+            <h3 style="margin-bottom: var(--space-6);">Enviar mensaje directo</h3>
+
+            <form
+              action="https://formsubmit.co/wglozanoh@gmail.com"
+              method="POST"
+              class="contact-form"
+              id="contact-form"
+            >
+              <input type="hidden" name="_next" value="https://wlozanoh.github.io/WilmerLozano-Data-AnalystPortfolio/thanks/" />
+              <input type="hidden" name="_subject" value="Nuevo contacto desde el portafolio web" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name" class="form-label">Nombre <span style="color: var(--color-danger);" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Tu nombre"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="phone" class="form-label">Teléfono</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-input"
+                    placeholder="Tu número de contacto"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Correo <span style="color: var(--color-danger);" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="tunombre@correo.com"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Asunto</label>
+                <select id="subject" name="subject" class="form-input">
+                  <option value="">Selecciona un tema</option>
+                  <option value="consultoria-bi">Consultoría Business Intelligence / Power BI</option>
+                  <option value="automatizacion">Automatización de datos / ETL</option>
+                  <option value="analisis-datos">Análisis de datos / Insights</option>
+                  <option value="modelado-datos">Modelado de datos / Data Warehouse</option>
+                  <option value="oportunidad-laboral">Oportunidad laboral / Reclutamiento</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Describe tu necesidad <span style="color: var(--color-danger);" aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-textarea"
+                  placeholder="Cuéntame brevemente qué dashboard, automatización o análisis necesitas. Si eres reclutador, indica el rol y empresa."
+                  required
+                  aria-required="true"
+                ></textarea>
+              </div>
+
+              <button class="btn btn-primary form-submit" type="submit" style="width: 100%;">
+                <ArrowRight size="18" />
+                Enviar solicitud
+              </button>
+
+              <div class="form-status" id="form-status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline>
+  // Form handling with better UX
+  const form = document.getElementById('contact-form');
+  const statusDiv = document.getElementById('form-status');
+  const submitBtn = form?.querySelector('button[type="submit"]');
+
+  if (form && statusDiv && submitBtn) {
+    form.addEventListener('submit', async (e) => {
+      // Let FormSubmit handle it naturally but show loading state
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span style="display: inline-block; width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px;"></span>Enviando...';
+
+      // Add spin animation
+      const style = document.createElement('style');
+      style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+      document.head.appendChild(style);
+
+      // FormSubmit will redirect, but we can show a brief message
+      setTimeout(() => {
+        statusDiv.className = 'form-status success';
+        statusDiv.textContent = 'Redirigiendo a confirmación...';
+        statusDiv.style.display = 'block';
+      }, 500);
+    });
+  }
+
+  // Smooth scroll for CTA links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.length > 1) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 72;
+          const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  .contact-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .contact-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 8px rgba(56, 214, 192, 0.8);
+  }
+
+  .contact-intro-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-lead {
+    max-width: 48ch;
+    margin-bottom: var(--space-8);
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    transition: all var(--transition-base);
+    text-decoration: none;
+  }
+
+  .contact-link > span:last-child {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background: rgba(56, 214, 192, 0.05);
+  }
+
+  .contact-link-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .contact-icon {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { Home, Mail } from '@lucide/astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="Página no encontrada | Wilmer Lozano" description="La página que buscas no existe. Wilmer Lozano - Data Analyst Portfolio" noIndex={true}>
+  <Navbar slot="header" />
+
+  <section class="page-404" aria-labelledby="error-title">
+    <div class="container">
+      <div style="text-align: center;">
+        <div class="page-404-code" aria-hidden="true">404</div>
+        <h1 id="error-title" class="page-404-title">Página no encontrada</h1>
+        <p class="page-404-desc">
+          Lo siento, la página que buscas no existe o ha sido movida.
+          Puede que la URL sea incorrecta o que el contenido haya sido reorganizado.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-top: var(--space-8);">
+          <a href={withBase('/')} class="btn btn-primary">
+            <Home size="18" />
+            Volver al inicio
+          </a>
+          <a href={withBase('/projects/')} class="btn btn-secondary">Ver proyectos</a>
+          <a href={withBase('/#contact')} class="btn btn-outline">Contactar</a>
+        </div>
+
+        <div style="margin-top: var(--space-12); padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); max-width: 400px; margin-left: auto; margin-right: auto;">
+          <h3 style="margin-bottom: var(--space-4); font-size: var(--text-lg);">Enlaces útiles</h3>
+          <div style="display: flex; flex-direction: column; gap: var(--space-3); text-align: left;">
+            <a href={withBase('/projects/')} style="color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); transition: color var(--transition-fast);" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-muted)'">
+              <SocialIcons name="github" size="18" class="text-primary" />
+              Proyectos destacados
+            </a>
+            <a href="https://github.com/WLozanoH" target="_blank" rel="noopener noreferrer" style="color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); transition: color var(--transition-fast);" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-muted)'">
+              <SocialIcons name="github" size="18" />
+              GitHub (WLozanoH)
+            </a>
+            <a href="https://www.linkedin.com/in/wilmerlozanohuaman/" target="_blank" rel="noopener noreferrer" style="color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); transition: color var(--transition-fast);" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-muted)'">
+              <SocialIcons name="linkedin" size="18" />
+              LinkedIn
+            </a>
+            <a href="mailto:wglozanoh@gmail.com" style="color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2); transition: color var(--transition-fast);" onmouseover="this.style.color='var(--color-primary)'" onmouseout="this.style.color='var(--color-text-muted)'">
+              <Mail size="18" />
+              Email directo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

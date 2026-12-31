@@ -1,0 +1,26 @@
+{
+  "name": "wilmer-lozano-portfolio",
+  "type": "module",
+  "version": "2.0.0",
+  "description": "Premium Data Analyst Portfolio - Wilmer Lozano Huamán",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev --background",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "lint": "npm run check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "^1.94.0",
+    "astro": "^7.5.2",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,10 @@
+# robots.txt for Wilmer Lozano Data Analyst Portfolio
+User-agent: *
+Allow: /
+
+# Disallow thank you page and any admin paths
+Disallow: /thanks/
+Disallow: /cv.pdf
+
+# Sitemap
+Sitemap: https://wlozanoh.github.io/WilmerLozano-Data-AnalystPortfolio/sitemap-index.xml

@@ -1,0 +1,238 @@
+---
+import '../styles/tokens.css';
+import '../styles/components.css';
+import { ArrowUp } from '@lucide/astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noIndex?: boolean;
+  lang?: 'es' | 'en';
+}
+
+const {
+  title,
+  description = 'Economist and Data Analyst focused on Business Intelligence, data automation and analytical solutions for business decision-making.',
+  ogImage = '/images/og-default.svg',
+  canonical,
+  noIndex = false,
+  lang = 'es'
+} = Astro.props;
+
+const siteUrl = 'https://wlozanoh.github.io/WilmerLozano-Data-AnalystPortfolio';
+const pageUrl = canonical ? `${siteUrl}${canonical}` : Astro.url.href;
+
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content={Astro.generator} />
+
+  <title>{title}</title>
+  <meta name="description" content={description} />
+
+  {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+  <link rel="canonical" href={pageUrl} />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={pageUrl} />
+  <meta property="og:image" content={`${siteUrl}${ogImage}`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={`${siteUrl}${ogImage}`} />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+
+  <!-- Icons -->
+  <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
+  <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <link rel="icon" type="image/png" sizes="32x32" href={withBase('/favicon-32x32.png')} />
+  <link rel="icon" type="image/png" sizes="16x16" href={withBase('/favicon-16x16.png')} />
+  <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+  <link rel="manifest" href={withBase('/site.webmanifest')} />
+  <meta name="theme-color" content="#080E18" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Wilmer Lozano Huamán",
+    "url": siteUrl,
+    "sameAs": [
+      "https://github.com/WLozanoH",
+      "https://www.linkedin.com/in/wilmerlozanohuaman/",
+      "mailto:wglozanoh@gmail.com"
+    ],
+    "jobTitle": "Data Analyst | Business Intelligence & Data Automation",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Freelance"
+    },
+    "knowsAbout": [
+      "Business Intelligence",
+      "Data Analytics",
+      "Data Automation",
+      "Power BI",
+      "SQL",
+      "Python",
+      "Data Modeling",
+      "ETL",
+      "Data Warehousing",
+      "Data Visualization"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Trujillo",
+      "addressCountry": "PE"
+    }
+  }, null, 2)}></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Saltar al contenido principal</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <slot name="header" />
+
+  <main id="main" role="main">
+    <slot />
+  </main>
+
+  <slot name="footer" />
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <ArrowUp size="20" aria-hidden="true" />
+  </button>
+
+  <!-- Global Scripts -->
+  <script is:inline>
+    // Intersection Observer for reveal animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -10% 0px',
+      threshold: 0.1
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // Navbar scroll effect + back-to-top visibility
+    const navbar = document.querySelector('.navbar');
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      navbar?.classList.toggle('scrolled', currentScroll > 50);
+      backToTop?.classList.toggle('visible', currentScroll > 700);
+    }, { passive: true });
+
+    backToTop?.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.navbar-toggle');
+    const menu = document.querySelector('.navbar-menu');
+    const closeMenu = () => {
+      menuToggle?.classList.remove('open');
+      menu?.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      menuToggle?.setAttribute('aria-label', 'Abrir menú');
+      document.body.style.overflow = '';
+    };
+
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = menuToggle.classList.toggle('open');
+      menu?.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.navbar-link').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close mobile menu with Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuToggle?.classList.contains('open')) {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    // Active nav link highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-link[href^="#"]');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // Form handling with FormSubmit
+    const forms = document.querySelectorAll('form[action*="formsubmit"]');
+    forms.forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.textContent;
+        submitBtn?.setAttribute('disabled', 'true');
+        submitBtn && (submitBtn.textContent = 'Enviando...');
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            const navbarHeight = document.querySelector('.navbar')?.offsetHeight || 72;
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
