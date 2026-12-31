@@ -1,0 +1,205 @@
+---
+import { projects, featuredProjects, inProgressProjects } from '../data/projects';
+import { ExternalLink, BarChart3, Lock, AlertCircle, Package, GitBranch } from '@lucide/astro';
+import SocialIcons from './SocialIcons.astro';
+import { withBase } from '../utils/url';
+---
+
+<section id="projects" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 id="projects-title">Proyectos destacados</h2>
+        <p>Trabajos enfocados en análisis, automatización, visualización y estructura de datos. Presentados como activos de negocio, no solo como ejercicios técnicos.</p>
+      </div>
+    </div>
+
+    <!-- Featured Project: Hamman -->
+    {featuredProjects.filter(p => p.category === 'client').map(project => (
+      <article class="project-featured reveal" aria-labelledby={`project-${project.id}-title`}>
+        <div class="project-featured-content">
+          <span class="project-featured-label">{project.label}</span>
+          <h3 id={`project-${project.id}-title`} class="project-featured-title">{project.title}</h3>
+          <p class="project-featured-desc">{project.description}</p>
+
+          <div class="project-featured-points" role="list" aria-label="Puntos clave del proyecto">
+            <div class="project-featured-point" role="listitem">
+              <div class="project-featured-point-icon" aria-hidden="true">
+                <AlertCircle size="20" />
+              </div>
+              <div class="project-featured-point-content">
+                <h4>Problema de negocio</h4>
+                <p>{project.problem}</p>
+              </div>
+            </div>
+            <div class="project-featured-point" role="listitem">
+              <div class="project-featured-point-icon" aria-hidden="true">
+                <Package size="20" />
+              </div>
+              <div class="project-featured-point-content">
+                <h4>Solución aplicada</h4>
+                <p>{project.solution}</p>
+              </div>
+            </div>
+            <div class="project-featured-point" role="listitem">
+              <div class="project-featured-point-icon" aria-hidden="true">
+                <BarChart3 size="20" />
+              </div>
+              <div class="project-featured-point-content">
+                <h4>Resultado analítico</h4>
+                <p>{project.results}</p>
+              </div>
+            </div>
+            <div class="project-featured-point" role="listitem">
+              <div class="project-featured-point-icon" aria-hidden="true">
+                <ExternalLink size="20" />
+              </div>
+              <div class="project-featured-point-content">
+                <h4>Valor generado</h4>
+                <p>{project.value}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-featured-badges" role="list" aria-label="Etiquetas del proyecto">
+            <span class="badge badge-success" role="listitem">Caso real</span>
+            <span class="badge badge-success" role="listitem">Pipeline end-to-end</span>
+            <span class="badge badge-success" role="listitem">Dashboard ejecutivo</span>
+          </div>
+
+          <div class="project-card-actions">
+            <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary">Ver caso de estudio completo</a>
+            {project.githubUrl && (
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <SocialIcons name="github" size="18" />
+                Repositorio
+              </a>
+            )}
+            {project.dashboardUrl && (
+              <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <ExternalLink size="18" />
+                Ver Dashboard
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="project-featured-gallery">
+          <img src={withBase(project.image)} alt={`Portada del proyecto ${project.shortTitle}`} loading="lazy" />
+          {project.confidentialityNote && (
+            <div class="project-sensitive-note">{project.confidentialityNote}</div>
+          )}
+        </div>
+      </article>
+    ))}
+
+    <!-- Portfolio Projects Grid -->
+    <div class="section-head reveal" style="margin-top: var(--space-16); margin-bottom: var(--space-8); text-align: left; max-width: none;">
+      <h3 style="font-size: var(--text-xl);">Proyectos de Portafolio</h3>
+      <p style="margin-top: var(--space-2); color: var(--color-text-muted);">Casos de estudio públicos que demuestran capacidades técnicas end-to-end.</p>
+    </div>
+
+    <div class="grid-3 project-cards" role="list" aria-label="Proyectos de portafolio">
+      {featuredProjects.filter(p => p.category === 'portfolio').map(project => (
+        <article class="card project-card project-card-pro reveal" role="listitem">
+          <a href={withBase(`/projects/${project.slug}/`)} class="project-card-cover" aria-label={`Ver caso de estudio: ${project.title}`}>
+            <img src={withBase(project.image)} alt={`Captura del proyecto ${project.shortTitle}`} loading="lazy" />
+          </a>
+          <div class="project-card-content">
+            <span class="project-card-label">{project.label}</span>
+            <h3 class="project-card-title">
+              <a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a>
+            </h3>
+            <p class="project-card-desc">{project.shortDescription}</p>
+
+            <div class="project-card-tech" role="list" aria-label="Tecnologías utilizadas">
+              {project.technologies.slice(0, 6).map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+              {project.technologies.length > 6 && (
+                <span class="tech-tag" style="color: var(--color-primary);">+{project.technologies.length - 6} más</span>
+              )}
+            </div>
+
+            <div class="project-card-meta">
+              <span>{project.startDate}</span>
+              {project.endDate && <span> — {project.endDate}</span>}
+              <span> · </span>
+              <span class="badge badge-success" style="font-size: var(--text-xs); padding: var(--space-1) var(--space-2);">
+                {project.status === 'completed' ? 'Completado' : project.status === 'in-progress' ? 'En desarrollo' : 'Planificado'}
+              </span>
+            </div>
+
+            <div class="project-card-actions">
+              <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary btn-sm">Ver detalle</a>
+              {project.dashboardUrl && (
+                <a href={project.dashboardUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <ExternalLink size="14" />
+                  Dashboard
+                </a>
+              )}
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <SocialIcons name="github" size="14" />
+                  Código
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- In Progress Projects -->
+    {inProgressProjects.length > 0 && (
+      <div class="section-head reveal" style="margin-top: var(--space-16); margin-bottom: var(--space-8); text-align: left; max-width: none;">
+        <h3 style="font-size: var(--text-xl);">En desarrollo</h3>
+        <p style="margin-top: var(--space-2); color: var(--color-text-muted);">Proyectos activos donde estoy aplicando y expandiendo competencias en Data Science y ML.</p>
+      </div>
+    )}
+
+    <div class="grid-3 project-cards" role="list" aria-label="Proyectos en desarrollo">
+      {inProgressProjects.map(project => (
+        <article class="card project-card project-card-pro reveal" role="listitem">
+          <div class="project-card-cover" style="background: linear-gradient(135deg, rgba(56,214,192,0.1), rgba(124,156,255,0.1)); display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 4rem; opacity: 0.3;">🚧</span>
+          </div>
+          <div class="project-card-content">
+            <span class="project-card-label">{project.label}</span>
+            <h3 class="project-card-title">
+              <a href={withBase(`/projects/${project.slug}/`)}>{project.title}</a>
+            </h3>
+            <p class="project-card-desc">{project.shortDescription}</p>
+
+            <div class="project-card-tech" role="list" aria-label="Tecnologías utilizadas">
+              {project.technologies.slice(0, 6).map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+
+            <div class="project-card-meta">
+              <span>{project.startDate}</span>
+              <span> · </span>
+              <span class="badge badge-in-progress" style="font-size: var(--text-xs); padding: var(--space-1) var(--space-2);">En desarrollo</span>
+            </div>
+
+            <div class="project-card-actions">
+              <a href={withBase(`/projects/${project.slug}/`)} class="btn btn-primary btn-sm">Ver progreso</a>
+              {project.githubUrl && (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <SocialIcons name="github" size="14" />
+                  Repositorio
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- CTA to all projects -->
+    <div style="text-align: center; margin-top: var(--space-12);" class="reveal">
+      <a href={withBase('/projects/')} class="btn btn-outline btn-lg">Ver todos los proyectos</a>
+    </div>
+  </div>
+</section>

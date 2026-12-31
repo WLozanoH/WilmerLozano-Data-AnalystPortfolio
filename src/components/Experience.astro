@@ -1,0 +1,166 @@
+---
+import { experience, services } from '../data/experience';
+import { BarChart3, Search, Zap, Building2, Briefcase, GraduationCap, ArrowRight } from '@lucide/astro';
+
+const monthShort = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+const formatDate = (date: string) => {
+  if (date === 'Present') return 'Presente';
+  const [year, month] = date.split('-');
+  if (!month) return year;
+  return `${monthShort[parseInt(month, 10) - 1]} ${year}`;
+};
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 id="experience-title">Experiencia y Servicios</h2>
+        <p>Separación clara entre trabajo profesional para clientes y proyectos independientes de portafolio. Cada servicio explica el problema que resuelve, qué se entrega y tecnologías utilizadas.</p>
+      </div>
+    </div>
+
+    <!-- Professional Experience -->
+    <div class="reveal">
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-3);">
+        <Building2 size="24" class="text-primary" />
+        Experiencia Profesional
+      </h3>
+
+      <div class="timeline">
+        {experience.filter(e => e.type === 'client-work').map((exp, index) => (
+          <article class="timeline-item reveal" style="transition-delay: {index * 100}ms;">
+            <div class="timeline-date">{formatDate(exp.startDate)} — {formatDate(exp.endDate)}</div>
+            <div class="timeline-role">{exp.role}</div>
+            <div class="timeline-company">{exp.company} · {exp.location}</div>
+            <p class="timeline-desc">{exp.description}</p>
+            <ul style="margin-top: var(--space-3); padding-left: var(--space-4); list-style: disc; color: var(--color-text-muted);">
+              {exp.achievements.map(achievement => (
+                <li style="margin-bottom: var(--space-2); font-size: var(--text-sm);">{achievement}</li>
+              ))}
+            </ul>
+            <div class="timeline-tags" role="list" aria-label="Tecnologías utilizadas">
+              {exp.technologies.map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Independent Projects -->
+    <div class="reveal" style="margin-top: var(--space-16);">
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-3);">
+        <Briefcase size="24" class="text-primary" />
+        Proyectos Independientes de Portafolio
+      </h3>
+
+      <div class="timeline">
+        {experience.filter(e => e.type === 'independent').map((exp, index) => (
+          <article class="timeline-item reveal" style="transition-delay: {index * 100}ms;">
+            <div class="timeline-date">{formatDate(exp.startDate)} — {formatDate(exp.endDate)}</div>
+            <div class="timeline-role">{exp.role}</div>
+            <div class="timeline-company">{exp.company} · {exp.location}</div>
+            <p class="timeline-desc">{exp.description}</p>
+            <ul style="margin-top: var(--space-3); padding-left: var(--space-4); list-style: disc; color: var(--color-text-muted);">
+              {exp.achievements.map(achievement => (
+                <li style="margin-bottom: var(--space-2); font-size: var(--text-sm);">{achievement}</li>
+              ))}
+            </ul>
+            <div class="timeline-tags" role="list" aria-label="Tecnologías utilizadas">
+              {exp.technologies.map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div class="reveal" style="margin-top: var(--space-16);">
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-3);">
+        <GraduationCap size="24" class="text-primary" />
+        Formación Académica
+      </h3>
+
+      <div class="timeline">
+        {experience.filter(e => e.type === 'education').map((exp, index) => (
+          <article class="timeline-item reveal" style="transition-delay: {index * 100}ms;">
+            <div class="timeline-date">{formatDate(exp.startDate)} — {formatDate(exp.endDate)}</div>
+            <div class="timeline-role">{exp.role}</div>
+            <div class="timeline-company">{exp.company} · {exp.location}</div>
+            <p class="timeline-desc">{exp.description}</p>
+            <ul style="margin-top: var(--space-3); padding-left: var(--space-4); list-style: disc; color: var(--color-text-muted);">
+              {exp.achievements.map(achievement => (
+                <li style="margin-bottom: var(--space-2); font-size: var(--text-sm);">{achievement}</li>
+              ))}
+            </ul>
+            <div class="timeline-tags" role="list" aria-label="Competencias y herramientas">
+              {exp.technologies.map(tech => (
+                <span class="tech-tag" role="listitem">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- Services -->
+    <div class="reveal" style="margin-top: var(--space-16);">
+      <h3 style="font-size: var(--text-xl); margin-bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-3);">
+        <Zap size="24" class="text-primary" />
+        Servicios que ofrezco
+      </h3>
+
+      <div class="grid-3" style="margin-top: var(--space-6);">
+        {services.map((service, index) => (
+          <article class="card service-card reveal" style="transition-delay: {index * 100}ms;">
+            <div class="card-body">
+              <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
+                <div style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(56, 214, 192, 0.1); border: 1px solid rgba(56, 214, 192, 0.2); border-radius: var(--radius-lg); color: var(--color-primary);">
+                  {service.icon === 'BarChart3' && <BarChart3 size="24" />}
+                  {service.icon === 'Search' && <Search size="24" />}
+                  {service.icon === 'Zap' && <Zap size="24" />}
+                </div>
+                <h3 class="skill-category-title" style="margin: 0;">{service.title}</h3>
+              </div>
+
+              <p style="color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-4);">{service.description}</p>
+
+              <div style="margin-bottom: var(--space-4);">
+                <h4 style="font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Problema que resuelve</h4>
+                <p style="font-size: var(--text-sm); color: var(--color-text-muted);">{service.problem}</p>
+              </div>
+
+              <div style="margin-bottom: var(--space-4);">
+                <h4 style="font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Qué se entrega</h4>
+                <p style="font-size: var(--text-sm); color: var(--color-text-muted);">{service.deliverable}</p>
+              </div>
+
+              <div style="margin-bottom: var(--space-4);">
+                <h4 style="font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Tecnologías</h4>
+                <div class="project-card-tech" role="list" aria-label="Tecnologías">
+                  {service.technologies.map(tech => (
+                    <span class="tech-tag" role="listitem">{tech}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 style="font-size: var(--text-xs); font-weight: 600; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: var(--space-2);">Tipo de negocio</h4>
+                <div class="project-card-tech" role="list" aria-label="Tipos de negocio">
+                  {service.businessTypes.map(type => (
+                    <span class="tech-tag" role="listitem" style="background: rgba(56, 214, 192, 0.1); border-color: rgba(56, 214, 192, 0.3); color: var(--color-primary);">{type}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

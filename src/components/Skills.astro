@@ -1,0 +1,128 @@
+---
+import { Database, Terminal, GitBranch, FileSpreadsheet, BarChart3 } from '@lucide/astro';
+
+type SkillLevel = 'advanced' | 'intermediate' | 'learning';
+
+interface Skill {
+  name: string;
+  level: SkillLevel;
+}
+
+interface SkillCategory {
+  title: string;
+  icon: 'bi' | 'db' | 'python' | 'engineering' | 'excel';
+  skills: Skill[];
+}
+
+const categories: SkillCategory[] = [
+  {
+    title: 'Business Intelligence',
+    icon: 'bi',
+    skills: [
+      { name: 'Power BI (Desktop & Service)', level: 'advanced' },
+      { name: 'DAX (Medidas, Calculated Columns, Time Intelligence)', level: 'advanced' },
+      { name: 'Power Query (M)', level: 'advanced' },
+      { name: 'Modelado Dimensional (Star / Snowflake)', level: 'advanced' },
+      { name: 'Data Visualization & Storytelling', level: 'advanced' },
+      { name: 'Reporting Automatizado & Distribución', level: 'intermediate' },
+    ],
+  },
+  {
+    title: 'Bases de Datos & SQL',
+    icon: 'db',
+    skills: [
+      { name: 'SQL Server (T-SQL)', level: 'advanced' },
+      { name: 'PostgreSQL / MySQL', level: 'intermediate' },
+      { name: 'Stored Procedures, Functions, Triggers', level: 'advanced' },
+      { name: 'Data Warehousing (Kimball, Medallion)', level: 'advanced' },
+      { name: 'ETL / ELT Design Patterns', level: 'advanced' },
+      { name: 'Indexing, Query Tuning, Execution Plans', level: 'intermediate' },
+    ],
+  },
+  {
+    title: 'Python & Data Analytics',
+    icon: 'python',
+    skills: [
+      { name: 'Pandas, NumPy (Manipulación & Análisis)', level: 'advanced' },
+      { name: 'EDA & Estadística Descriptiva/Inferencial', level: 'advanced' },
+      { name: 'Statsmodels (Series Temporales, Econometría)', level: 'intermediate' },
+      { name: 'Scikit-learn (ML Clásico: Regresión, Clustering, Clasificación)', level: 'intermediate' },
+      { name: 'XGBoost / LightGBM (Gradient Boosting & Tuning)', level: 'learning' },
+      { name: 'MLOps Básico (MLflow, Model Registry, Deployment)', level: 'learning' },
+      { name: 'Deep Learning (PyTorch)', level: 'learning' },
+      { name: 'Jupyter / Quarto (Comunicación Analítica)', level: 'advanced' },
+    ],
+  },
+  {
+    title: 'Ingeniería & Calidad',
+    icon: 'engineering',
+    skills: [
+      { name: 'Git & GitHub (Flow, PRs, Actions CI/CD)', level: 'advanced' },
+      { name: 'Testing (pytest, coverage ≥80%)', level: 'advanced' },
+      { name: 'Linting/Format (ruff, pre-commit)', level: 'advanced' },
+      { name: 'Reproducibilidad (Manifests, SHA-256, Constraints)', level: 'advanced' },
+      { name: 'Docker (Contenedores para pipelines)', level: 'learning' },
+      { name: 'Airflow / Prefect (Orquestación)', level: 'learning' },
+      { name: 'Data Engineering (dbt, Spark)', level: 'learning' },
+      { name: 'Cloud Data Platforms (Azure / AWS)', level: 'learning' },
+    ],
+  },
+  {
+    title: 'Excel Avanzado & Herramientas',
+    icon: 'excel',
+    skills: [
+      { name: 'Power Pivot / DAX en Excel', level: 'advanced' },
+      { name: 'Power Query en Excel', level: 'advanced' },
+      { name: 'Modelado financiero/operativo', level: 'intermediate' },
+      { name: 'VBA / Office Scripts (Automatización legacy)', level: 'intermediate' },
+    ],
+  },
+];
+
+const levelLabel: Record<SkillLevel, string> = {
+  advanced: 'Avanzado',
+  intermediate: 'Intermedio',
+  learning: 'En desarrollo',
+};
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head skills-head reveal">
+      <div>
+        <h2 id="skills-title">Competencias Técnicas</h2>
+        <p>Agrupadas por categorías funcionales.</p>
+      </div>
+      <p class="skills-scale">
+        <span class="skills-scale-item"><strong class="is-advanced">Avanzado</strong> uso autónomo en proyectos reales</span>
+        <span class="skills-scale-item"><strong class="is-intermediate">Intermedio</strong> aplicado con apoyo puntual</span>
+        <span class="skills-scale-item"><strong class="is-learning">En desarrollo</strong> en formación activa</span>
+      </p>
+    </div>
+
+    <div class="skills-categories">
+      {categories.map((category) => (
+        <article class="skill-category reveal">
+          <div class="skill-category-header">
+            <div class="skill-category-icon">
+              {category.icon === 'bi' && <BarChart3 size="22" />}
+              {category.icon === 'db' && <Database size="22" />}
+              {category.icon === 'python' && <Terminal size="22" />}
+              {category.icon === 'engineering' && <GitBranch size="22" />}
+              {category.icon === 'excel' && <FileSpreadsheet size="22" />}
+            </div>
+            <h3 class="skill-category-title">{category.title}</h3>
+          </div>
+          <div class="skill-list">
+            {category.skills.map((skill) => (
+              <div class="skill-item">
+                <span class="skill-name">{skill.name}</span>
+                <span class={`skill-badge skill-badge--${skill.level}`}>{levelLabel[skill.level]}</span>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

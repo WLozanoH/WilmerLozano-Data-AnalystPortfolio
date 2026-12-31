@@ -1,0 +1,51 @@
+---
+import { Mail } from '@lucide/astro';
+import SocialIcons from './SocialIcons.astro';
+import { withBase } from '../utils/url';
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.replace(basePath, '');
+const isHome = currentPath === '' || currentPath === '/' || currentPath === '/index.html';
+const sectionHref = (id: string) => (isHome ? `#${id}` : withBase(`/#${id}`));
+---
+
+<header class="navbar" role="banner">
+  <div class="container navbar-inner">
+    <a href={withBase('/')} class="navbar-brand" aria-label="Wilmer Lozano - Inicio">
+      <span class="navbar-brand-mark">WL</span>
+      <span>Wilmer Lozano</span>
+    </a>
+
+    <button
+      class="navbar-toggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="navbar-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="navbar-menu" class="navbar-menu" aria-label="Navegación principal">
+      <a href={sectionHref('about')} class="navbar-link">Sobre mí</a>
+      <a href={sectionHref('projects')} class="navbar-link">Proyectos</a>
+      <a href={sectionHref('experience')} class="navbar-link">Experiencia</a>
+      <a href={sectionHref('skills')} class="navbar-link">Habilidades</a>
+      <a href={sectionHref('contact')} class="navbar-link">Contacto</a>
+
+      <div class="navbar-cta">
+        <a href="https://github.com/WLozanoH" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+          <SocialIcons name="github" size="20" />
+        </a>
+        <a href="https://www.linkedin.com/in/wilmerlozanohuaman/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+          <SocialIcons name="linkedin" size="20" />
+        </a>
+        <a href="mailto:wglozanoh@gmail.com" class="social-link" aria-label="Correo electrónico">
+          <Mail size="20" />
+        </a>
+        <a href={sectionHref('contact')} class="btn btn-primary btn-sm">Contactar</a>
+      </div>
+    </nav>
+  </div>
+</header>

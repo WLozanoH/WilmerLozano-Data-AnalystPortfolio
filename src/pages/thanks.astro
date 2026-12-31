@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { Mail, ArrowLeft, CheckCircle, Info } from '@lucide/astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="Gracias por tu mensaje | Wilmer Lozano" description="Tu mensaje ha sido enviado correctamente. Wilmer Lozano te contactará pronto." noIndex={true}>
+  <Navbar slot="header" />
+
+  <section class="page-thanks" aria-labelledby="thanks-title">
+    <div class="container">
+      <div class="thanks-card">
+        <div class="thanks-icon" aria-hidden="true">
+          <CheckCircle size="36" />
+        </div>
+
+        <h1 id="thanks-title" class="thanks-title">¡Gracias por<br>tu mensaje!</h1>
+
+        <p class="thanks-desc">
+          Tu solicitud fue enviada correctamente. Revisaré los detalles y te escribiré
+          pronto para entender mejor tu necesidad y proponerte la mejor solución.
+        </p>
+
+        <div class="thanks-divider"></div>
+
+        <div class="thanks-note">
+          <Info size="20" aria-hidden="true" />
+          <span>
+            Si tu proyecto es urgente, escríbeme directamente a
+            <strong>wglozanoh@gmail.com</strong> o contáctame por LinkedIn.
+            Suelo responder en menos de 24 horas.
+          </span>
+        </div>
+
+        <div class="thanks-actions">
+          <a href={withBase('/')} class="btn btn-primary">
+            <ArrowLeft size="18" />
+            Volver al portafolio
+          </a>
+          <a href="mailto:wglozanoh@gmail.com" class="btn btn-secondary">
+            <Mail size="18" />
+            Escribirme directo
+          </a>
+        </div>
+
+        <div class="thanks-footer">
+          <div class="thanks-brand">WL</div>
+          <span>Wilmer Lozano · Economista & Data Analyst</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
